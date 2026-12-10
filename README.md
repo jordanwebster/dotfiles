@@ -5,6 +5,7 @@ expects to find it.
 
 ```
 agents/AGENTS.md            ->  ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md
+agents/skills/*             ->  ~/.claude/skills/*, ~/.agents/skills/*
 ghostty/config              ->  ~/.config/ghostty/config
 karabiner/karabiner.edn     ->  ~/.config/karabiner.edn   (then built by goku)
 nvim/                       ->  ~/.config/nvim
@@ -29,8 +30,8 @@ file is one source installed under two different names.
 
 ## What's here
 
-**agents** — instructions Claude Code and Codex both load, as a single file
-linked under the name each tool expects.
+**agents** — global instructions (linked under the name each tool expects) and
+shared skills, linked into `~/.claude/skills` and `~/.agents/skills`.
 
 **ghostty** — terminal config. Its theme matches Neovim's, and tmux follows
 the terminal palette, so the three agree.

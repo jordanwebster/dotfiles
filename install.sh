@@ -71,6 +71,14 @@ link karabiner/karabiner.edn "$HOME/.config/karabiner.edn"
 link agents/AGENTS.md        "$HOME/.claude/CLAUDE.md"
 link agents/AGENTS.md        "$HOME/.codex/AGENTS.md"
 
+# Shared agent skills, linked into both places harnesses discover them.
+for skill_dir in "$repo"/agents/skills/*/; do
+    [ -d "$skill_dir" ] || continue
+    skill=$(basename "$skill_dir")
+    link "agents/skills/$skill" "$HOME/.claude/skills/$skill"
+    link "agents/skills/$skill" "$HOME/.agents/skills/$skill"
+done
+
 # tmux 3.1 and later prefer ~/.config/tmux/tmux.conf but still read
 # ~/.tmux.conf when it exists, and the old path wins. Left behind, it makes
 # edits to the linked config appear to do nothing.

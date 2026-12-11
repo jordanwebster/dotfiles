@@ -15,9 +15,11 @@ Include only what matters for judging completion:
   is explicitly out of scope.
 - **Proofs** — concrete checks, captures, or measurements that demonstrate done
   (for example: before/after benchmarks, screenshots, test commands).
-- **Checkpoints** — where to invoke the `review` skill (at risky boundaries or
-  at completion), and a one-line note to keep a brief `notes/<slug>/STATUS.md`
-  (done, current, blockers, latest check) updated if the run will be unattended.
+- **Checkpoints** — default to a single `review` at completion. Only add a
+  mid-work checkpoint for a high-blast-radius milestone (such as a protocol or
+  schema cut that later work depends on). Add a one-line note to keep a brief
+  `notes/<slug>/STATUS.md` (done, current, blockers, latest check) updated if
+  the run will be unattended.
 - **Gates** — actions that still require the operator's word (by default:
   landing, merging, and external writes).
 

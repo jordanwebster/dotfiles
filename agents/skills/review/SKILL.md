@@ -15,9 +15,14 @@ worth acting on.
   unless asked. Return a clear merge verdict, real defects, and high-value
   simplifications.
 - **Independent review** (verifying work you or your subagents just built):
-  dispatch a fresh reviewer, preferring a different model family when available
-  (use `amux spawn` if available; otherwise a CLI such as `codex review`, or a
-  fresh subagent). Honor any model or effort the operator named.
+  dispatch a fresh read-only reviewer. Default to a fresh same-family subagent;
+  use a cross-family reviewer when the operator asks or for major/risky
+  changes (via `start_subagent` / `amux spawn` when available, otherwise a CLI
+  such as `codex review`). Honor any model or effort the operator named. When
+  using `start_subagent` unattended, never pass `default` (`Ask`): on Codex
+  pass `permission: "read-only"` with a strictly read-only prompt (or omit
+  `permission` to inherit `auto`); on other providers, omit `permission` to
+  inherit `auto`.
 
 ## Triage findings with judgment
 

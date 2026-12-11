@@ -11,7 +11,11 @@ Pressure-test a design or plan with a fresh mind before writing code.
 
 1. Dispatch one or more fresh, read-only critics — preferring a different model
    family when available, or whichever model(s) the operator named (via
-   `amux spawn`, CLI, or a fresh subagent).
+   `start_subagent` / `amux spawn`, CLI, or a fresh subagent). When using
+   `start_subagent` unattended, never pass `default` (`Ask`): on Codex pass
+   `permission: "read-only"` with a strictly read-only prompt (or omit
+   `permission` to inherit `auto`); on other providers, omit `permission` to
+   inherit `auto`.
 2. **Avoid anchoring**: state the problem, goals, and relevant historical
    context or constraints from first principles first, before showing the draft
    proposal. Point the critic at the exact files or docs to inspect.
